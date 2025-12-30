@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Page 1 - Countdown */
+        #page1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Page 2 - Surprise intro */
+        #page2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Page 3 - Ready */
+        #page3 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        /* Page 4 - Final message */
+        #page4 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+        }
+
+        /* Page 5 - Love letter */
+        #page5 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        /* Page 6 - Promises */
+        #page6 {
+            background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .countdown {
+            font-size: 72px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .countdown-label {
+            font-size: 18px;
+            color: white;
+            letter-spacing: 5px;
+            margin-top: 10px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 48px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .message {
+            color: white;
+            font-size: 24px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+
+        .character {
+            font-size: 150px;
+            margin: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        button {
+            background: white;
+            color: #ff6b9d;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .love-letter {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            color: #ff6b9d;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .love-letter p {
+            margin: 15px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .sparkle {
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .firework {
+            position: absolute;
+            font-size: 50px;
+            animation: explode 2s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .fireworks-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .firework-burst {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: burst 1.5s ease-out infinite;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkfall 2s ease-out infinite;
+        }
+
+        @keyframes sparkfall {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(300px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        audio {
+            display: none;
+        }
+
+        .copyright {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            font-size: 14px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            z-index: 1000;
+            font-style: italic;
+        }
+
+        .copyright::before {
+            content: "© ";
+        }
+    </style>
+</head>
+<body>
+    <div class="copyright">Made with pure love by Omkar 💖</div>
+    
+    <!-- Page 1: Countdown -->
+    <div class="page active" id="page1">
+        <div class="hearts"></div>
+        <div class="content">
+            <h1>Open when it's</h1>
+            <div class="countdown" id="countdown">00:00:00:00</div>
+            <div class="countdown-label">DAYS HOURS MINS SECS</div>
+            <div class="message">✨ New Year ✨</div>
+            <div class="character">🎀</div>
+            <button onclick="nextPage()">NEXT</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Surprise -->
+    <div class="page" id="page2">
+        <div class="hearts"></div>
+        <div class="content">
+            <div class="character">🐱💐</div>
+            <h1>Hi my love! 💕</h1>
+            <div class="message">I got a surprise for you</div>
+            <button onclick="nextPage()">YES</button>
+            <button onclick="nextPage()" style="background: #ffd4e5; margin-left: 20px;">NO</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Are you ready? -->
+    <div class="page" id="page3">
+        <div class="hearts"></div>
+        <div class="content">
+            <div class="character">🦥</div>
+            <h1 style="color: #ff6b9d;">Are you ready?</h1>
+            <button onclick="nextPage()">YES</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Happy New Year -->
+    <div class="page" id="page4">
+        <div class="hearts"></div>
+        <div class="fireworks-container" id="fireworksContainer"></div>
+        <div class="firework" style="top: 10%; left: 20%;">🎆</div>
+        <div class="firework" style="top: 20%; right: 15%; animation-delay: 0.5s;">✨</div>
+        <div class="firework" style="bottom: 30%; left: 10%; animation-delay: 1s;">🎇</div>
+        <div class="firework" style="bottom: 20%; right: 25%; animation-delay: 1.5s;">💥</div>
+        <div class="content">
+            <h1 style="font-size: 56px;">Happy New Year 🎊</h1>
+            <div class="message" style="font-size: 36px;">My Love 💖</div>
+            <button onclick="nextPage()">NEXT</button>
+        </div>
+    </div>
+
+    <!-- Page 5: Love Letter -->
+    <div class="page" id="page5">
+        <div class="hearts"></div>
+        <div class="content">
+            <div class="love-letter">
+                <h1 style="color: #ff6b9d; font-size: 36px;">To My Forever Love 💌</h1>
+                <p>🌹 As we step into this new year together, I want you to know that you are my greatest blessing. Every moment with you feels like a dream come true. 💕</p>
+                
+                <p>✨ Your smile lights up my darkest days, your laugh is my favorite melody, and your love is the warmth that keeps me going. 🎵</p>
+                
+                <p>💝 This year, I promise to love you even more deeply, to hold your hand through every challenge, and to celebrate every joy with you. You are my today and all of my tomorrows. 🌟</p>
+                
+                <p>🎀 Thank you for being you, for choosing me, and for making every day feel like magic. I'm so grateful that I get to love you and be loved by you. 💫</p>
+                
+                <p>🌺 Here's to 365 more days of laughter, love, adventures, late-night talks, silly jokes, warm hugs, and endless memories together! 🥂</p>
+                
+                <p style="font-size: 20px; margin-top: 30px;">Forever and always yours,<br>💖💖💖</p>
+                
+                <p style="font-size: 28px;">🎶 "You are the best thing that's ever been mine" 🎶</p>
+            </div>
+            <button onclick="nextPage()" style="margin-top: 20px;">NEXT</button>
+        </div>
+    </div>
+
+    <!-- Page 6: Promises -->
+    <div class="page" id="page6">
+        <div class="hearts"></div>
+        <div class="content">
+            <h1>My Promises to You 💍</h1>
+            <div class="love-letter">
+                <p>💕 I promise to wake you up with kisses and tell you I love you every single day</p>
+                <p>🌟 I promise to support your dreams and cheer for you louder than anyone else</p>
+                <p>☕ I promise to make you your favorite drink whenever you need comfort</p>
+                <p>🎮 I promise to play games with you even when I lose (but I'll still try to win!)</p>
+                <p>🍕 I promise to share my last slice of pizza with you... maybe 😄</p>
+                <p>🌙 I promise to stay up late talking about everything and nothing with you</p>
+                <p>🎬 I promise to watch your favorite movies again and again</p>
+                <p>🤗 I promise to give you the biggest hugs when you're feeling down</p>
+                <p>💌 I promise to write you love notes and hide them for you to find</p>
+                <p>✨ I promise to grow old with you and love you more with each passing day</p>
+                <p style="font-size: 32px; margin-top: 30px;">Happy New Year, My Everything! 🎊💖🎆</p>
+            </div>
+            <button onclick="startOver()" style="margin-top: 20px;">START OVER 🔄</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.querySelectorAll('.hearts');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💘', '💞'];
+            
+            heartsContainer.forEach(container => {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 15 + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    container.appendChild(heart);
+                }
+            });
+        }
+
+        // Countdown timer
+        function updateCountdown() {
+            const newYear = new Date('2026-01-01T00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = newYear - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').textContent = 
+                String(days).padStart(2, '0') + ':' +
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                document.getElementById('countdown').textContent = "🎊 HAPPY NEW YEAR 2026! 🎊";
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                document.getElementById('page' + currentPage).classList.remove('active');
+                currentPage++;
+                document.getElementById('page' + currentPage).classList.add('active');
+                
+                // Play music on page 2
+                if (currentPage === 2) {
+                    document.getElementById('bgMusic').play();
+                }
+                
+                // Start fireworks on page 4
+                if (currentPage === 4) {
+                    startFireworks();
+                }
+            }
+        }
+
+        function startFireworks() {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#ff0000', '#ff6b00', '#ffff00', '#00ff00', '#0000ff', '#ff00ff', '#00ffff', '#ffffff'];
+            
+            setInterval(() => {
+                const x = Math.random() * 100;
+                const y = Math.random() * 60;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Create burst
+                for (let i = 0; i < 30; i++) {
+                    const burst = document.createElement('div');
+                    burst.className = 'firework-burst';
+                    burst.style.left = x + '%';
+                    burst.style.top = y + '%';
+                    burst.style.background = color;
+                    
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const distance = 50 + Math.random() * 100;
+                    burst.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                    burst.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                    burst.style.animationDelay = Math.random() * 0.3 + 's';
+                    
+                    container.appendChild(burst);
+                    
+                    setTimeout(() => burst.remove(), 1500);
+                }
+                
+                // Create sparks
+                for (let i = 0; i < 10; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'spark';
+                    spark.style.left = x + '%';
+                    spark.style.top = y + '%';
+                    spark.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    container.appendChild(spark);
+                    
+                    setTimeout(() => spark.remove(), 2000);
+                }
+            }, 800);
+        }
+
+        function startOver() {
+            document.getElementById('page' + currentPage).classList.remove('active');
+            currentPage = 1;
+            document.getElementById('page1').classList.add('active');
+        }
+
+        // Initialize
+        createHearts();
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
